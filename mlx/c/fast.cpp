@@ -647,6 +647,7 @@ extern "C" int mlx_fast_quantized_scaled_dot_product_attention(
     int bits,
     const char* mode,
     bool causal,
+    const mlx_array wht_signs,
     const mlx_stream s) {
   try {
     mlx_array_set_(
@@ -671,6 +672,10 @@ extern "C" int mlx_fast_quantized_scaled_dot_product_attention(
             std::make_optional(bits),
             std::string(mode),
             causal,
+            // R3 Task #19 : wht_signs may be null (default disables R3).
+            (wht_signs.ctx
+                 ? std::make_optional(mlx_array_get_(wht_signs))
+                 : std::nullopt),
             mlx_stream_get_(s)));
   } catch (std::exception& e) {
     mlx_error(e.what());
