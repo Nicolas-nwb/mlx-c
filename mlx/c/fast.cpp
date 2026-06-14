@@ -541,6 +541,26 @@ extern "C" int mlx_fast_rms_norm(
   }
   return 0;
 }
+extern "C" int mlx_fast_argmax_addmm(
+    mlx_array* res,
+    const mlx_array c,
+    const mlx_array a,
+    const mlx_array b,
+    const mlx_stream s) {
+  try {
+    mlx_array_set_(
+        *res,
+        mlx::core::fast::argmax_addmm(
+            mlx_array_get_(c),
+            mlx_array_get_(a),
+            mlx_array_get_(b),
+            mlx_stream_get_(s)));
+  } catch (std::exception& e) {
+    mlx_error(e.what());
+    return 1;
+  }
+  return 0;
+}
 extern "C" int mlx_fast_rope(
     mlx_array* res,
     const mlx_array x,
